@@ -1,13 +1,20 @@
 class Solution:
     def removeDuplicates(self, nums: List[int]) -> int:
-        n = len(nums)
-        start =0
-        for i in range(1,n):
-            if nums[i] != nums[start]:
-                start +=1
-                nums[start] = nums[i]
-        return start+1
+        low = 0
+        unique_element = 1
+        high = 1
+        n=len(nums)
+        while(high<n):
+            if(nums[high]==nums[high-1]):
+                high+=1
+                continue
+            nums[low+1]=nums[high]
+            low+=1
+            high+=1
+            unique_element+=1
+        return unique_element
 
+        
 
 
 
